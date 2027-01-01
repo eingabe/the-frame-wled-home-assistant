@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="org.frame.ambilight" version="0.3.2" api-version="6.0" xmlns="http://tizen.org/ns/packages">
+  <author>Quietizen contributors</author>
+  <profile name="tv" />
+  <service-application appid="org.frame.ambilight" exec="QuietAmbilight.dll" multiple="false" nodisplay="true" taskmanage="false" api-version="6" type="dotnet" on-boot="true" auto-restart="false">
+    <label>Frame Licht Dienst</label>
+    <icon>QuietAmbilight.png</icon>
+    <splash-screens />
+  </service-application>
+  <privileges>
+    <privilege>http://tizen.org/privilege/internet</privilege>
+    <privilege>http://tizen.org/privilege/network.get</privilege>
+  </privileges>
+</manifest>

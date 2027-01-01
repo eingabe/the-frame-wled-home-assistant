@@ -1,0 +1,53 @@
+blueprint:
+  name: Frame Control · Lautstärke nachts begrenzen
+  domain: automation
+  description: >-
+    Prüft zu Beginn der Ruhezeit und nach jeder Lautstärkeänderung den TV.
+    Senkt die Lautstärke nur bei Überschreitung und erhöht sie später nicht.
+  input:
+    regler:
+      name: Lautstärke
+      default: number.frame_control_lautstarke
+      selector:
+        entity:
+          filter:
+            - domain: number
+    beginn:
+      name: Beginn
+      default: "22:00:00"
+      selector:
+        time: {}
+    ende:
+      name: Ende
+      default: "07:00:00"
+      selector:
+        time: {}
+    maximum:
+      name: Höchste Lautstärke
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+mode: restart
+variables:
+  regler: !input regler
+  maximum: !input maximum
+triggers:
+  - trigger: time
+    at: !input beginn
+  - trigger: state
+    entity_id: !input regler
+conditions:
+  - condition: time
+    after: !input beginn
+    before: !input ende
+  - condition: template
+    value_template: "{{ states(regler) | float(-1) > maximum | float(100) }}"
+actions:
+  - action: number.set_value
+    target:
+      entity_id: !input regler
+    data:
+      value: !input maximum

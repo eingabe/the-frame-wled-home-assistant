@@ -1,0 +1,718 @@
+title: Frame Control
+views:
+- title: Fernseher
+  path: tv
+  icon: mdi:remote-tv
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Fernbedienung
+      icon: mdi:remote-tv
+      heading_style: title
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Einschalten
+        icon: mdi:power
+        icon_height: 28px
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: media_player.turn_on
+          target:
+            entity_id: media_player.fernseher
+      - type: button
+        name: Kunst
+        icon: mdi:image-frame
+        icon_height: 28px
+        show_state: false
+        entity: switch.frame_control_kunstmodus
+        tap_action:
+          action: toggle
+      - type: button
+        name: Ausschalten
+        icon: mdi:power-standby
+        icon_height: 28px
+        show_state: false
+        tap_action:
+          action: perform-action
+          perform_action: media_player.turn_off
+          target:
+            entity_id: media_player.fernseher
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Home
+        icon: mdi:home-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_home
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_home
+      - type: button
+        name: Hoch
+        icon: mdi:chevron-up
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_hoch
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_hoch
+      - type: button
+        name: Menü
+        icon: mdi:menu
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_menu
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_menu
+      - type: button
+        name: Links
+        icon: mdi:chevron-left
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_links
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_links
+      - type: button
+        name: OK
+        icon: mdi:checkbox-blank-circle-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_ok
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_ok
+      - type: button
+        name: Rechts
+        icon: mdi:chevron-right
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_rechts
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_rechts
+      - type: button
+        name: Zurück
+        icon: mdi:arrow-u-left-top
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_zuruck
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_zuruck
+      - type: button
+        name: Runter
+        icon: mdi:chevron-down
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_runter
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_runter
+      - type: button
+        name: Exit
+        icon: mdi:exit-to-app
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_beenden
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_beenden
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Leiser
+        icon: mdi:volume-minus
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_leiser
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_leiser
+      - type: button
+        name: Stumm
+        icon: mdi:volume-off
+        icon_height: 28px
+        show_state: false
+        entity: switch.frame_control_stumm
+        tap_action:
+          action: toggle
+      - type: button
+        name: Lauter
+        icon: mdi:volume-plus
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_lauter
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_lauter
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: number.frame_control_lautstarke
+        name: Lautstärke
+    - type: grid
+      columns: 5
+      square: false
+      cards:
+      - type: button
+        name: Zurück
+        icon: mdi:rewind
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_zuruckspulen
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_zuruckspulen
+      - type: button
+        name: Play
+        icon: mdi:play
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_wiedergabe
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_wiedergabe
+      - type: button
+        name: Pause
+        icon: mdi:pause
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_pause
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_pause
+      - type: button
+        name: Stopp
+        icon: mdi:stop
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_stopp
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_stopp
+      - type: button
+        name: Vor
+        icon: mdi:fast-forward
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_vorspulen
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_vorspulen
+  - type: grid
+    cards:
+    - type: heading
+      heading: Auf dem Frame
+      icon: mdi:television
+      heading_style: title
+    - type: tile
+      entity: sensor.frame_control_tv_status
+      name: Status
+      icon: mdi:television
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: binary_sensor.frame_control_fernbedienung_verbunden
+      name: Verbindung
+      icon: mdi:remote
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: sensor.frame_control_aktive_app
+        name: Aktive App
+      - entity: sensor.frame_control_aktiver_eingang
+        name: Quelle
+      - entity: sensor.frame_control_sendername
+        name: Sender
+      - entity: sensor.frame_control_sendung
+        name: Sendung
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Sender −
+        icon: mdi:chevron-down-box-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_sender_zuruck
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_sender_zuruck
+      - type: button
+        name: Letzter
+        icon: mdi:history
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_letzter_sender
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_letzter_sender
+      - type: button
+        name: Sender +
+        icon: mdi:chevron-up-box-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_sender_vor
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_sender_vor
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Guide
+        icon: mdi:view-list-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_programmfuhrer
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_programmfuhrer
+      - type: button
+        name: Info
+        icon: mdi:information-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_info
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_info
+      - type: button
+        name: Liste
+        icon: mdi:format-list-numbered
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_senderliste
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_senderliste
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: text.frame_control_sender_wahlen
+        name: Sender wählen
+      - entity: sensor.frame_control_letzte_senderwahl
+        name: Letzte Wahl
+    - type: markdown
+      content: '**Sender wählen** übermittelt die Nummer an den TV-Tuner. Bei HbbTV liefert der Frame manchmal nur den App-Namen. Die letzte Wahl ist ein Befehl,
+        keine Bestätigung.'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Apps und Eingänge
+      icon: mdi:apps
+      heading_style: title
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.frame_control_app_starten
+        name: App starten
+      - entity: select.frame_control_eingang_wahlen
+        name: Eingang wählen
+    - type: grid
+      columns: 2
+      square: false
+      cards:
+      - type: button
+        name: Quellenmenü
+        icon: mdi:video-input-hdmi
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_eingange
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_eingange
+      - type: button
+        name: Aktualisieren
+        icon: mdi:refresh
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_status_abrufen
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_status_abrufen
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: '1'
+        icon: mdi:numeric-1
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_1
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_1
+      - type: button
+        name: '2'
+        icon: mdi:numeric-2
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_2
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_2
+      - type: button
+        name: '3'
+        icon: mdi:numeric-3
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_3
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_3
+      - type: button
+        name: '4'
+        icon: mdi:numeric-4
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_4
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_4
+      - type: button
+        name: '5'
+        icon: mdi:numeric-5
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_5
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_5
+      - type: button
+        name: '6'
+        icon: mdi:numeric-6
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_6
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_6
+      - type: button
+        name: '7'
+        icon: mdi:numeric-7
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_7
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_7
+      - type: button
+        name: '8'
+        icon: mdi:numeric-8
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_8
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_8
+      - type: button
+        name: '9'
+        icon: mdi:numeric-9
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_9
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_9
+      - type: button
+        name: Zurück
+        icon: mdi:backspace-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_zuruck
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_zuruck
+      - type: button
+        name: '0'
+        icon: mdi:numeric-0
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_taste_0
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_taste_0
+      - type: button
+        name: OK
+        icon: mdi:check
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_ok
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_ok
+    - type: grid
+      columns: 4
+      square: false
+      cards:
+      - type: button
+        name: Rot
+        icon: mdi:circle
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_rot
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_rot
+      - type: button
+        name: Grün
+        icon: mdi:circle
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_grun
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_grun
+      - type: button
+        name: Gelb
+        icon: mdi:circle
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_gelb
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_gelb
+      - type: button
+        name: Blau
+        icon: mdi:circle
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_control_blau
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_control_blau
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: sensor.frame_control_hinweis
+        name: Rückmeldung
+- title: Frame Licht
+  path: licht
+  icon: mdi:led-strip-variant
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Ambilight
+      icon: mdi:led-strip-variant
+      heading_style: title
+    - type: tile
+      entity: switch.frame_licht_ambilight
+      name: Ambilight
+      icon: mdi:led-strip-variant
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.frame_licht_ambilight_quelle
+      name: Bildquelle
+      icon: mdi:television
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: select.frame_licht_lichtmodus
+        name: Lichtmodus
+      - entity: number.frame_licht_helligkeit
+        name: Helligkeit
+      - entity: number.frame_licht_glattung
+        name: Glättung
+      - entity: number.frame_licht_ambilight_ziel_fps
+        name: Zielbildrate
+    - type: light
+      entity: light.frame_licht_feste_farbe
+      name: Feste Farbe
+    - type: markdown
+      content: '**0 %** wechselt direkt. **70 %** macht die Übergänge weicher. Nach einem Neustart bleibt Ambilight aus.'
+  - type: grid
+    cards:
+    - type: heading
+      heading: Web-Einrichtung
+      icon: mdi:web
+      heading_style: title
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+      - type: button
+        name: Starten
+        icon: mdi:web-plus
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_licht_web_einrichtung_starten
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_licht_web_einrichtung_starten
+      - type: button
+        name: Öffnen
+        icon: mdi:open-in-new
+        icon_height: 28px
+        show_state: false
+        tap_action:
+          action: url
+          url_path: http://192.0.2.10:8799/
+      - type: button
+        name: Beenden
+        icon: mdi:web-off
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_licht_web_einrichtung_beenden
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_licht_web_einrichtung_beenden
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: binary_sensor.frame_licht_web_einrichtung_aktiv
+        name: Freigabe
+      - entity: sensor.frame_licht_web_einrichtung_restzeit
+        name: Restzeit
+    - type: markdown
+      content: Erst **Starten**, dann **Öffnen**. [Zur Weboberfläche](http://192.0.2.10:8799/) im Heimnetz. Nach zehn Minuten endet der Zugriff ohne Passwort automatisch.
+    - type: entities
+      show_header_toggle: false
+      entities:
+      - entity: sensor.frame_licht_ambilight_fps
+        name: Bildrate
+      - entity: binary_sensor.frame_licht_wled_udp_ausgang
+        name: WLED-Ausgang
+      - entity: sensor.frame_licht_ambilight_fehler
+        name: Fehler
+    - type: grid
+      columns: 2
+      square: false
+      cards:
+      - type: button
+        name: Seiten prüfen
+        icon: mdi:overscan
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_licht_seiten_prufen
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_licht_seiten_prufen
+      - type: button
+        name: Weißtest
+        icon: mdi:lightbulb-outline
+        icon_height: 28px
+        show_state: false
+        entity: button.frame_licht_ambilight_weisstest
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.frame_licht_ambilight_weisstest
+    - type: markdown
+      content: Zum Testen der LEDs zuerst Ambilight einschalten.

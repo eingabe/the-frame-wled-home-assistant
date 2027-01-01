@@ -1,0 +1,74 @@
+# Optionales Home-Assistant-Paket. Die MQTT-Entitäten funktionieren unabhängig davon.
+# Bei geändertem MQTT-Basistopic alle Vorkommen von frame_licht_65/ anpassen.
+script:
+  frame_licht_tv:
+    alias: "Frame Licht · Film"
+    icon: mdi:television-ambient-light
+    mode: restart
+    sequence:
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/smoothing
+          payload: "70"
+          retain: false
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/mode
+          payload: "TV-Bild"
+          retain: false
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/enabled
+          payload: "ON"
+          retain: false
+  frame_licht_direkt:
+    alias: "Frame Licht · Direkt"
+    icon: mdi:gamepad-variant
+    mode: restart
+    sequence:
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/smoothing
+          payload: "0"
+          retain: false
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/mode
+          payload: "TV-Bild"
+          retain: false
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/enabled
+          payload: "ON"
+          retain: false
+  frame_licht_farbe:
+    alias: "Frame Licht · Wunschfarbe"
+    icon: mdi:palette
+    mode: restart
+    fields:
+      farbe:
+        name: Wunschfarbe
+        default: [255, 160, 45]
+        selector:
+          color_rgb: {}
+    sequence:
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/rgb
+          payload: "{{ farbe | default([255, 160, 45], true) | join(',') }}"
+          retain: false
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/fixed
+          payload: "ON"
+          retain: false
+  frame_licht_aus:
+    alias: "Frame Licht · Aus"
+    icon: mdi:lightbulb-off-outline
+    mode: restart
+    sequence:
+      - action: mqtt.publish
+        data:
+          topic: frame_licht_65/set/enabled
+          payload: "OFF"
+          retain: false

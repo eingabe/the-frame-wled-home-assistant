@@ -1,0 +1,23 @@
+# Generated locally, including deployable packages and per-device settings
+.local/
+**/bin/
+**/obj/
+**/node_modules/
+**/__pycache__/
+**/Signiert-*/
+**/Pakete/
+**/config.json
+*.user
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+*.wgt
+*.tpk
+*.zip
+*.log
+.env*
+.vs/
+.DS_Store

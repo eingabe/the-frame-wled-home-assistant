@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, user-scalable=no">
+  <title>Frame Licht</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><span class="eyebrow">THE FRAME &nbsp; / &nbsp; WLED</span><h1>Frame Licht</h1></div>
+    <div id="connection" class="pill offline">Dienst wird gestartet …</div>
+  </header>
+
+  <main>
+    <section class="status-grid">
+      <div class="metric"><span>Quelle</span><strong id="backend">–</strong></div>
+      <div class="metric"><span>Bildrate</span><strong><b id="fps">0</b> fps</strong></div>
+      <div class="metric"><span>WLED</span><strong id="wledState">–</strong></div>
+      <div class="metric"><span>Home Assistant</span><strong id="mqttState">–</strong></div>
+    </section>
+    <p id="ppiDetail" class="hint" hidden></p>
+    <p id="sourceMessage" class="hint" hidden></p>
+    <p id="movieEdgeStatus" class="hint" hidden></p>
+
+    <p class="remote-help"><strong>Fernbedienung:</strong> ↑/↓ navigieren · ←/→ Wert ändern · OK Feld bearbeiten oder auswählen · Zurück beenden</p>
+
+    <section class="card">
+      <h2>Licht <span id="swatch"></span></h2>
+      <div class="form-grid">
+        <div class="row"><span id="powerState">Einschalten über MQTT</span></div>
+        <label class="toggle row"><span id="modeName">Feste Farbe statt TV-Bild</span><input class="focusable" id="fixedColor" type="checkbox"></label>
+      </div>
+      <div class="rgb">
+        <label>Rot<input id="red" class="focusable" type="number" min="0" max="255"></label>
+        <label>Grün<input id="green" class="focusable" type="number" min="0" max="255"></label>
+        <label>Blau<input id="blue" class="focusable" type="number" min="0" max="255"></label>
+        <label>Helligkeit %<input class="focusable" id="brightness" type="number" min="1" max="100"></label>
+        <label>Glättung %<input class="focusable" id="smoothing" type="number" min="0" max="99"></label>
+      </div>
+      <p class="hint">0 % reagiert sofort. 70 % lässt die Farben sanft wechseln. Bei 99 % dauert der Übergang mehrere Sekunden.</p>
+      <div class="form-grid">
+        <label class="toggle row"><span>Wunschfarbe bei fehlendem Bild</span><input class="focusable" id="idleColor" type="checkbox"></label>
+        <label class="toggle row"><span>Beim Ausschalten auch WLED ausschalten</span><input class="focusable" id="turnOffWled" type="checkbox"></label>
+      </div>
+      <button class="focusable primary" id="saveLight">Licht übernehmen</button>
+    </section>
+    <section class="card">
+      <h2>Einrichtung im Browser</h2>
+      <p class="hint">Zehn Minuten ohne Anmeldung im Heimnetz verfügbar. Nur im vertrauten Netz starten und danach beenden.</p>
+      <p class="tv-address">TV-IP <strong id="tvIp">–</strong></p>
+      <div class="button-row">
+        <button type="button" id="lanStart" class="focusable primary">Web-Einrichtung starten</button>
+        <button type="button" id="lanStop" class="focusable secondary" disabled>Jetzt beenden</button>
+      </div>
+      <div id="lanDetails" class="lan-details" hidden>
+        <div class="lan-address">
+          <span>In die Browser-Adresszeile auf Handy oder PC eingeben</span>
+          <code id="lanUrl">–</code>
+          <p>Nutze das gleiche Heimnetz und gib die Adresse vollständig mit http:// und Port ein.</p>
+        </div>
+        <div class="lan-access">
+          <div><span>Restzeit</span><strong id="lanRemaining">–</strong></div>
+        </div>
+      </div>
+      <p id="lanMessage" class="hint" role="status">Web-Einrichtung ist aus.</p>
+    </section>
+
+    <section class="card">
+      <h2>WLED und LED-Streifen</h2>
+
+      <div class="form-grid">
+        <label>WLED-IP<input class="focusable" id="wledIp" placeholder="z. B. 192.168.x.x"></label>
+        <label>UDP-Port<input class="focusable" id="wledPort" type="number" value="21324"></label>
+        <label>LEDs oben<input class="focusable" id="ledTop" type="number" min="0" max="490"></label>
+        <label>LEDs rechts<input class="focusable" id="ledRight" type="number" min="0" max="490"></label>
+        <label>LEDs unten<input class="focusable" id="ledBottom" type="number" min="0" max="490"></label>
+        <label>LEDs links<input class="focusable" id="ledLeft" type="number" min="0" max="490"></label>
+        <label>Bezugsecke von vorne
+          <select class="focusable" id="startCorner">
+            <option value="0">Oben links</option><option value="1">Oben rechts</option>
+            <option value="2">Unten rechts</option><option value="3">Unten links</option>
+          </select>
+        </label>
+        <label class="toggle inline"><span>Im Uhrzeigersinn</span><input class="focusable" id="clockwise" type="checkbox"></label>
+        <label>Startversatz in Laufrichtung<input type="number" class="focusable" min="0" max="489" id="mapOffset"></label>
+        <div class="count"><span id="countLabel">–</span><span id="layoutHint"></span></div>
+      </div>
+      <p class="hint">Versatz 0 beginnt direkt an der Ecke. Von WLED übersprungene LEDs hier nicht addieren. Seitenzahlen vor dem Test übernehmen.</p>
+      <div class="button-row">
+        <button class="focusable primary" id="saveLayout">Aufteilung übernehmen</button>
+        <button class="focusable test secondary" data-color="start">LED 0 und Richtung</button>
+        <button class="focusable test secondary" data-color="sides">LED-Seiten prüfen</button>
+        <button type="button" id="wledCheck" class="focusable secondary">WLED-Verbindung prüfen</button>
+        <button class="focusable test" data-color="red">Rot testen</button>
+        <button class="focusable test" data-color="green">Grün testen</button>
+        <button class="focusable test" data-color="blue">Blau testen</button>
+        <button class="focusable test" data-color="white">Weiß testen</button>
+        <button class="focusable test secondary" data-color="off">Schwarz testen</button>
+      </div>
+      <p id="wledCheckResult" class="hint" role="status"></p>
+      <p class="hint">Testbilder laufen im Vollbild. ←/→ wechselt das Bild, Zurück beendet den Test.</p>
+      <button type="button" id="screenTest" class="focusable secondary">Bildschirm-Testbilder anzeigen</button>
+    </section>
+
+    <section class="card">
+      <h2>Bild und Reaktion</h2>
+      <label class="toggle row"><span>Filmränder automatisch verfolgen</span><input class="focusable" id="followMovieEdges" type="checkbox"></label>
+      <p class="hint">Bei schwarzen Balken folgt der Streifen dem sichtbaren Bild, etwa bei 21:9 oder 4:3.</p>
+      <div class="form-grid">
+        <label>Ziel-FPS<input class="focusable" id="targetFps" type="number" min="10" max="120" step="5"></label>
+        <label>Abtastschritt<input class="focusable" id="sampleStride" type="number" min="1" max="12"></label>
+        <label>Randtiefe % (Videoquelle)<input class="focusable" id="bandPercent" type="number" min="1" max="25"></label>
+        <label class="toggle inline"><span>HDR/PQ</span><input class="focusable" id="hdr" type="checkbox"></label>
+        <label>HDR-Referenz nits<input class="focusable" id="hdrReferenceNits" type="number" min="100" max="4000"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Home Assistant · MQTT Discovery</h2>
+      <label class="toggle row"><span>MQTT aktivieren</span><input class="focusable" id="mqttEnabled" type="checkbox"></label>
+      <div class="form-grid">
+        <label>Broker / Host<input class="focusable" id="mqttHost"></label>
+        <label>Port<input class="focusable" id="mqttPort" type="number" value="1883"></label>
+        <label>Benutzer<input class="focusable" id="mqttUsername"></label>
+        <label>Passwort<input class="focusable" id="mqttPassword" type="password" placeholder="leer = unverändert"></label>
+        <label class="toggle inline"><span>Gespeichertes Passwort löschen</span><input class="focusable" id="clearMqttPassword" type="checkbox"></label>
+        <label>Client-ID<input class="focusable" id="mqttClientId"></label>
+        <label>Basistopic<input class="focusable" id="mqttBaseTopic"></label>
+        <label>Discovery-Präfix<input class="focusable" id="mqttDiscoveryPrefix"></label>
+        <label class="toggle inline"><span>TLS</span><input class="focusable" id="mqttTls" type="checkbox"></label>
+      </div>
+      <p class="hint">Nach dem Speichern erscheinen die Entitäten automatisch in Home Assistant. Das Passwort bleibt ausschließlich im privaten App-Datenbereich des Fernsehers.</p>
+    </section>
+
+    <footer>
+      <div id="message">Noch keine Änderungen gespeichert.</div>
+      <button id="save" class="focusable primary">Alles speichern</button>
+    </footer>
+  </main>
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

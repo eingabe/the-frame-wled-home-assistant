@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="570" viewBox="0 0 1460 570" role="img" aria-labelledby="title description">
+  <title id="title">The Frame mit 270 LEDs, von vorn betrachtet</title>
+  <desc id="description">LED 0 oben links. Oben von 0 bis 85, rechts 86 bis 134, unten 135 bis 220 und links 221 bis 269. Das Bild im Fernseher ist eine Illustration.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.35"><stop stop-color="#08131e"/><stop offset="1" stop-color="#112538"/></linearGradient>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#323d72"/><stop offset=".25" stop-color="#b27497"/><stop offset=".52" stop-color="#fc9577"/><stop offset=".7" stop-color="#ffc783"/><stop offset="1" stop-color="#d69c94"/></linearGradient>
+    <linearGradient id="lake" x2="0.1" y2="1"><stop stop-color="#facfa6"/><stop offset=".22" stop-color="#8f99b2"/><stop offset=".7" stop-color="#426486"/><stop offset="1" stop-color="#223e60"/></linearGradient>
+    <filter id="glow" x="-.5" y="-.5" width="2" height="2"><feGaussianBlur stdDeviation="13"/></filter>
+    <clipPath id="screen"><rect width="608" height="342" rx="2"/></clipPath>
+    <g id="strip" stroke-width="5" stroke-dasharray=".03 .97" stroke-linecap="round" fill="none">
+      <path d="M624 103H1252" stroke="#fe8179" pathLength="86"/>
+      <path d="M1252 103V466" stroke="#6ce2ad" pathLength="49"/>
+      <path d="M1252 466H624" stroke="#6dbdff" pathLength="86"/>
+      <path d="M624 466V103" stroke="#ffdb79" pathLength="49"/>
+    </g>
+  </defs>
+  <rect width="1460" height="570" rx="26" fill="url(#bg)"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f3f8fa">
+    <text x="62" y="91" font-size="21" font-weight="600" letter-spacing="3.5" fill="#73e6ce">THE FRAME  /  65″</text>
+    <text x="59" y="180" font-size="69" font-weight="700" letter-spacing="-2">270 LEDs</text>
+    <text x="62" y="227" font-size="26" fill="#b9cddd">Ansicht von vorne</text>
+    <path d="M62 266H438" stroke="#36526a" stroke-width="2"/>
+    <g font-size="23" fill="#afc7d7">
+      <text x="62" y="320">LED 0</text><text x="62" y="372">Richtung</text><text x="62" y="424">Versatz</text><text x="62" y="476">Vorlauf</text>
+    </g>
+    <g font-size="23" font-weight="600">
+      <text x="214" y="320">Oben links</text><text x="214" y="372">Im Uhrzeigersinn</text><text x="214" y="424">0 LEDs</text><text x="214" y="476">0 LEDs</text>
+    </g>
+    <use href="#strip" filter="url(#glow)" opacity=".85"/>
+    <use href="#strip"/>
+    <g transform="translate(634 113)" clip-path="url(#screen)">
+      <rect width="608" height="342" fill="url(#sky)"/>
+      <circle cx="384" cy="146" r="52" fill="#ffdd93" opacity=".8" filter="url(#glow)"/>
+      <circle cx="384" cy="146" r="39" fill="#ffe5ae"/>
+      <path d="M0 164L75 121L94 128L134 111L177 147L207 134L257 167L278 156L334 191L407 188L468 158L498 166L565 129L608 143V230H0Z" fill="#a16b86"/>
+      <path d="M0 107L56 158L74 154L121 176L184 151L235 193L256 191L307 212H0Z" fill="#604e72"/>
+      <path d="M608 113L570 155L531 160L501 187L453 180L418 198L366 216H608Z" fill="#564868"/>
+      <path d="M0 167L89 177L137 205L187 194L282 216L381 223H0Z" fill="#353c5e"/>
+      <path d="M0 217Q153 216 280 218L608 215V342H0Z" fill="url(#lake)"/>
+      <path d="M325 224H449M349 229H416M360 234H409M340 241H400M359 250H386M345 258H393M342 270H377M356 281H398M349 293H369" stroke="#ffdc9e" stroke-width="2.5" stroke-linecap="round" opacity=".66"/>
+      <path d="M608 168Q567 179 514 203L432 218L503 227L483 234L552 238L608 255Z" fill="#293d59"/>
+      <path d="M0 180L71 207L137 217L182 225L239 235L144 242L99 254L153 259L0 275Z" fill="#20354b"/>
+      <path d="M0 231L66 244L86 266L173 294L191 303L271 314L352 342H0ZM608 245L557 267L524 268L489 296L461 297L382 342H608Z" fill="#132a3c"/>
+    </g>
+    <circle cx="624" cy="103" r="13" fill="#fff" stroke="#112538" stroke-width="4"/>
+    <path d="M604 76L620 88M605 87L621 89L617 73" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="596" y="70" font-size="20" font-weight="600" text-anchor="end">LED 0</text>
+    <g text-anchor="middle" font-size="25" font-weight="600">
+      <text x="938" y="67" fill="#fe968f">86 LEDs →</text>
+      <text x="938" y="526" fill="#80c8ff">← 86 LEDs</text>
+      <text x="540" y="277" fill="#ffdb79">↑ 49</text><text x="540" y="307" font-size="20" fill="#ffdb79">LEDs</text>
+      <text x="1340" y="277" fill="#6ce2ad">49 ↓</text><text x="1340" y="307" font-size="20" fill="#6ce2ad">LEDs</text>
+    </g>
+  </g>
+</svg>

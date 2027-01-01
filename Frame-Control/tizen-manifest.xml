@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest package="org.frame.control" version="1.0.2" api-version="6.0" xmlns="http://tizen.org/ns/packages">
+  <author>Quietizen contributors</author>
+  <profile name="tv" />
+  <service-application appid="org.frame.control" exec="FrameControl.dll" multiple="false" nodisplay="true" taskmanage="false" api-version="6" type="dotnet" on-boot="true" auto-restart="false">
+    <label>Frame Control Dienst</label>
+    <icon>FrameControl.png</icon>
+    <splash-screens />
+  </service-application>
+  <privileges>
+    <privilege>http://tizen.org/privilege/internet</privilege>
+    <privilege>http://tizen.org/privilege/network.get</privilege>
+    <privilege>http://tizen.org/privilege/application.info</privilege>
+    <privilege>http://tizen.org/privilege/appmanager.launch</privilege>
+    <privilege>http://tizen.org/privilege/mediacontroller.client</privilege>
+  </privileges>
+</manifest>

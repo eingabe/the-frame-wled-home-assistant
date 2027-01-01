@@ -1,0 +1,42 @@
+blueprint:
+  name: Frame Control · Auf eine TV-Rückmeldung reagieren
+  description: >-
+    Starte eine selbst gewählte Aktion, wenn der Fernseher einen bestimmten
+    Zustand meldet. Zum Beispiel Netflix als aktive App, HDMI 1 als aktiver
+    Eingang oder on beim Kunstmodus. Für eine Sendung muss die Quelle
+    tatsächlich einen Titel liefern. Es wird keine letzte Senderwahl ausgewertet.
+  domain: automation
+  input:
+    quelle:
+      name: Rückmeldung
+      default: sensor.frame_control_aktive_app
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+            - domain: switch
+            - domain: media_player
+    wert:
+      name: Erwarteter Zustand
+      description: Groß- und Kleinschreibung beachten. Bei Schaltern on oder off verwenden.
+      default: Netflix
+      selector:
+        text: {}
+    aktion:
+      name: Gewünschte Aktion
+      description: Etwa eine Szene starten oder eine Benachrichtigung schicken.
+      selector:
+        action: {}
+mode: single
+triggers:
+  - trigger: state
+    entity_id: !input quelle
+    to: !input wert
+    for: "00:00:03"
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.to_state is not none
+         and trigger.from_state.state != 'unavailable'
+         and trigger.to_state.state not in ['unavailable','unknown',''] }}
+actions: !input aktion

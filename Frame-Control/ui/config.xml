@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="http://frame.local/control-settings" version="1.0.0" viewmodes="maximized">
+  <tizen:application id="framectl01.settings" package="framectl01" required_version="6.0" />
+  <content src="index.html" />
+  <icon src="icon.png" />
+  <name>Frame Control</name>
+  <tizen:profile name="tv-samsung" />
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" />
+  <tizen:privilege name="http://tizen.org/privilege/internet" />
+  <tizen:privilege name="http://developer.samsung.com/privilege/network.public" />
+  <tizen:privilege name="http://tizen.org/privilege/application.launch" />
+</widget>

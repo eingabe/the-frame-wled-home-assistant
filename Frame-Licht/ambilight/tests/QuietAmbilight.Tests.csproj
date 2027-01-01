@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>HOST_TEST</DefineConstants>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TestMain.cs" />
+    <Compile Include="FrameTests.cs" />
+    <Compile Include="../src/VideoPlanePreload.cs" />
+    <Compile Include="../src/Lighting.cs" />
+    <Compile Include="../src/HomeAssistantMqtt.cs" />
+    <Compile Include="../src/Program.cs" />
+    <Compile Include="../src/AmbilightConfig.cs" Link="AmbilightConfig.cs" />
+    <Compile Include="../src/FrameColors.cs" Link="FrameColors.cs" />
+    <Compile Include="../src/NativeVideoCapture.cs" Link="NativeVideoCapture.cs" />
+    <Compile Include="../src/ZoneSampler.cs" Link="ZoneSampler.cs" />
+    <Compile Include="../src/PpiLayout.cs" Link="PpiLayout.cs" />
+    <Compile Include="../src/LetterboxDetector.cs" Link="LetterboxDetector.cs" />
+    <Compile Include="../src/PpiAreaColors.cs" Link="PpiAreaColors.cs" />
+    <Compile Include="../src/PpiSampler.cs" Link="PpiSampler.cs" />
+    <Compile Include="../src/ColorPipeline.cs" Link="ColorPipeline.cs" />
+    <Compile Include="../src/WledDrgb.cs" Link="WledDrgb.cs" />
+    <Compile Include="../src/WledHealth.cs" Link="WledHealth.cs" />
+    <Compile Include="../src/RuntimeStatus.cs" Link="RuntimeStatus.cs" />
+    <Compile Include="../src/HttpControlServer.cs" Link="HttpControlServer.cs" />
+    <Compile Include="../src/LanSettingsPage.cs" Link="LanSettingsPage.cs" />
+  </ItemGroup>
+</Project>

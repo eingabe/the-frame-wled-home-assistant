@@ -1,0 +1,95 @@
+alias: Frame Control · Lokale Fernbedienung
+description: Vermittelt die Tasten des Frame an die vorhandene lokale Samsung-Verbindung. Meldet nur vom Gerät gelieferte Werte zurück.
+mode: queued
+max: 20
+triggers:
+- trigger: mqtt
+  topic: frame_control_65/dispatch
+conditions:
+- condition: template
+  value_template: '{{ trigger.payload_json is defined and trigger.payload_json.action is defined and trigger.payload_json.value is defined and (trigger.payload_json.action
+    == ''status'' or (as_timestamp(now()) - (trigger.payload_json.ts|float(0)))|abs < 15) }}'
+actions:
+- choose:
+  - conditions:
+    - condition: template
+      value_template: '{{ trigger.payload_json.action == ''status'' }}'
+    sequence:
+    - action: mqtt.publish
+      data:
+        topic: frame_control_65/set/programme
+        payload: |-
+          {% set tv = 'media_player.fernseher' %}
+          {% set chan = state_attr(tv,'media_channel') or '' %}
+          {% set station = state_attr(tv,'channel_name') or state_attr(tv,'tv_channel_name') or '' %}
+          {% set title = state_attr(tv,'media_title') or '' %}
+          {% set src = state_attr(tv,'source') or '' %}
+          {{ dict(ready=('ON' if states('remote.fernseher') in ['on','off'] else 'OFF'),
+           channel=(chan|string if is_number(chan) else ''),
+           station=(station|string if station else (chan|string if not is_number(chan) else '')),
+           show=(title|string), ha_input=(src|string))|to_json }}
+        retain: false
+        qos: 0
+  - conditions:
+    - condition: template
+      value_template: '{{ trigger.payload_json.action == ''key'' and trigger.payload_json.value in ["KEY_HOME", "KEY_RETURN", "KEY_UP", "KEY_DOWN", "KEY_LEFT", "KEY_RIGHT",
+        "KEY_ENTER", "KEY_EXIT", "KEY_MENU", "KEY_SOURCE", "KEY_GUIDE", "KEY_INFO", "KEY_CHUP", "KEY_CHDOWN", "KEY_PRECH", "KEY_CH_LIST", "KEY_VOLUP", "KEY_VOLDOWN",
+        "KEY_PLAY", "KEY_PAUSE", "KEY_STOP", "KEY_REWIND", "KEY_FF", "KEY_RED", "KEY_GREEN", "KEY_YELLOW", "KEY_BLUE", "KEY_TV", "KEY_0", "KEY_1", "KEY_2", "KEY_3",
+        "KEY_4", "KEY_5", "KEY_6", "KEY_7", "KEY_8", "KEY_9", "KEY_TV", "KEY_HDMI1", "KEY_HDMI2", "KEY_HDMI3", "KEY_HDMI4"] }}'
+    sequence:
+    - action: remote.send_command
+      target:
+        entity_id: remote.fernseher
+      data:
+        command: '{{ trigger.payload_json.value }}'
+    - action: mqtt.publish
+      data:
+        topic: frame_control_65/set/receipt
+        payload: OK
+        retain: false
+        qos: 0
+  - conditions:
+    - condition: template
+      value_template: '{{ trigger.payload_json.action == ''channel'' and (trigger.payload_json.value|string) is match(''^[0-9]{1,4}$'') }}'
+    sequence:
+    - action: media_player.play_media
+      target:
+        entity_id: media_player.fernseher
+      data:
+        media_content_type: channel
+        media_content_id: '{{ trigger.payload_json.value | string }}'
+    - action: mqtt.publish
+      data:
+        topic: frame_control_65/set/receipt
+        payload: OK
+        retain: false
+        qos: 0
+  - conditions:
+    - condition: template
+      value_template: '{{ trigger.payload_json.action == ''art'' and trigger.payload_json.value in [''ON'',''OFF''] }}'
+    sequence:
+    - action: remote.send_command
+      target:
+        entity_id: remote.fernseher
+      data:
+        command: KEY_POWER
+    - action: mqtt.publish
+      data:
+        topic: frame_control_65/set/receipt
+        payload: OK
+        retain: false
+        qos: 0
+  - conditions:
+    - condition: template
+      value_template: '{{ trigger.payload_json.action == ''off'' and trigger.payload_json.value == ''OFF'' }}'
+    sequence:
+    - action: media_player.turn_off
+      target:
+        entity_id: media_player.fernseher
+      data: {}
+    - action: mqtt.publish
+      data:
+        topic: frame_control_65/set/receipt
+        payload: OK
+        retain: false
+        qos: 0
